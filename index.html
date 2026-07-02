@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="google-site-verification" content="bJW8oYsmIjwndgKl76ImoKfqBumdVqbMHZaiCD3Wicw" />
+    <meta
+      name="description"
+      content="Get accurate snow day predictions with the Xufel Snow Day Calculator. Our advanced algorithm predicts school closures and delays based on real-time weather data."
+    />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3016231160040766" crossorigin="anonymous"></script>
+    <title>Snower Day Calculator</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#1E88E5" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <a href="/">
+              <span class="logo-icon"><i class="fas fa-snowflake"></i></span>
+              <span class="logo-text">Xufel Snow Day Calculator</span>
+            </a>
+          </div>
+          <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/how-it-works.html">How It Works</a></li>
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">More Tools <i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="/school-delay-predictor.html">School Delay Predictor</a></li>
+                <li><a href="/winter-storm-tracker.html">Winter Storm Tracker</a></li>
+                <li><a href="/school-calendar-sync.html">School Calendar Sync</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="animate-on-scroll slide-in-down">Will School Be Closed Tomorrow?</h1>
+            <p class="animate-on-scroll fade-in delay-200">The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="cta-buttons animate-on-scroll fade-in delay-300">
+              <a href="#calculator" class="btn btn-primary">Check Now</a>
+              <a href="/how-it-works.html" class="btn btn-secondary">Learn How It Works</a>
+            </div>
+          </div>
+          <div class="hero-image animate-on-scroll slide-in-right">
+            <img src="images/snow-day-hero.svg" alt="Snow day illustration" />
+          </div>
+        </div>
+      </section>
+
+      <section id="calculator" class="calculator-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">Snow Day Calculator</h2>
+            <p class="animate-on-scroll fade-in delay-100">Check the chances of school closure due to weather conditions.</p>
+          </div>
+          <div class="calculator-container">
+            <div class="calculator-card animate-on-scroll slide-in-up">
+              <div class="calculator-form">
+                <div class="form-group">
+                  <label for="zipcode">Enter ZIP/Postal Code</label>
+                  <div class="input-group">
+                    <input type="text" id="zipcode" placeholder="Enter ZIP code (e.g., 10001)" required />
+                    <button id="locate-me" title="Use my current location">
+                      <i class="fas fa-location-arrow"></i>
+                    </button>
+                  </div>
+                  <small>Enter US ZIP (12345) or Canadian postal code (A1A 1A1)</small>
+                </div>
+                <button id="calculate-btn" class="btn btn-primary btn-block">Calculate Snow Day Chance</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results-section hidden">
+        <div class="container">
+          <div class="results-container">
+            <div class="results-card">
+              <div class="results-header">
+                <h3>Tomorrow's Snow Day Chance:</h3>
+                <div class="location-info">
+                  <i class="fas fa-map-marker-alt"></i>
+                  <span id="location-name">Location</span>
+                </div>
+              </div>
+              <div class="chance-display">
+                <div class="chance-circle">
+                  <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path
+                      class="circle-bg"
+                      d="M18 2.0845
+                                        a 15.9155 15.9155 0 0 1 0 31.831
+                                        a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <path
+                      id="chance-circle"
+                      class="circle"
+                      stroke-dasharray="0, 100"
+                      d="M18 2.0845
+                                        a 15.9155 15.9155 0 0 1 0 31.831
+                                        a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <text x="18" y="20.35" class="percentage" id="chance-percentage">0%</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="closure-status">
+                <h4>School Closure Status:</h4>
+                <div id="status-indicator" class="status-indicator unlikely">
+                  <span id="status-text">Calculating...</span>
+                </div>
+              </div>
+              <div class="weather-details">
+                <div class="weather-row">
+                  <div class="weather-column">
+                    <h4>Current Conditions:</h4>
+                    <ul class="weather-list">
+                      <li>
+                        <i class="fas fa-temperature-high"></i>
+                        <span>Temperature: <span id="current-temp">--</span></span>
+                      </li>
+                      <li>
+                        <i class="fas fa-water"></i>
+                        <span>Feels Like: <span id="feels-like">--</span></span>
+                      </li>
+                      <li>
+                        <i class="fas fa-wind"></i>
+                        <span>Wind Speed: <span id="wind-speed">--</span></span>
+                      </li>
+                      <li>
+                        <i class="fas fa-cloud"></i>
+                        <span>Condition: <span id="condition">--</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="weather-column">
+                    <h4>Tomorrow's Forecast:</h4>
+                    <ul class="weather-list">
+                      <li>
+                        <i class="fas fa-temperature-arrow-up"></i>
+                        <span>High: <span id="forecast-high">--</span></span>
+                      </li>
+                      <li>
+                        <i class="fas fa-temperature-arrow-down"></i>
+                        <span>Low: <span id="forecast-low">--</span></span>
+                      </li>
+                      <li>
+                        <i class="fas fa-snowflake"></i>
+                        <span>Snow Chance: <span id="snow-chance">--</span></span>
+                      </li>
+                      <li>
+                        <i class="fas fa-cloud-rain"></i>
+                        <span>Precipitation: <span id="precipitation">--</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="factors-section">
+                <h4>Contributing Factors:</h4>
+                <ul id="factors-list" class="factors-list">
+                  <!-- Factors will be added dynamically -->
+                </ul>
+              </div>
+              <div class="results-actions">
+                <button id="share-btn" class="btn btn-outline"><i class="fas fa-share-alt"></i> Share Results</button>
+                <button id="recalculate-btn" class="btn btn-secondary"><i class="fas fa-redo"></i> Check Another Location</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="live-trends">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in"><i class="fas fa-fire"></i> Live Snow Trends</h2>
+            <p class="animate-on-scroll fade-in delay-100">Auto-updates every 15 minutes</p>
+          </div>
+          <div class="trends-container">
+            <div class="trends-card animate-on-scroll slide-in-up">
+              <div class="trends-list" id="trends-list">
+                <!-- Trends will be loaded dynamically -->
+                <div class="trends-loading">
+                  <div class="spinner"></div>
+                  <p>Loading latest trends...</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="container">
+          <div class="section-header">
+            <h2>Why Choose Our Snow Day Calculator?</h2>
+            <p>Advanced features that make our predictions the most accurate</p>
+          </div>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-cloud"></i>
+              </div>
+              <h3>Real-Time Weather Data</h3>
+              <p>We use up-to-the-minute weather data from professional meteorological services.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-history"></i>
+              </div>
+              <h3>Historical Analysis</h3>
+              <p>Our algorithm analyzes past school closure patterns in your area for better accuracy.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-map-marked-alt"></i>
+              </div>
+              <h3>Location-Specific</h3>
+              <p>Predictions are tailored to your exact location and local school district policies.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3>Smart Algorithm</h3>
+              <p>Our prediction model improves over time using machine learning techniques.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">What Users Are Saying</h2>
+            <p class="animate-on-scroll fade-in delay-100">Join thousands of satisfied users who rely on our predictions</p>
+          </div>
+          <div class="testimonial-slider">
+            <div class="testimonial-slide animate-on-scroll slide-in-left">
+              <div class="testimonial-content">
+                <div class="testimonial-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+                <p>"As a school administrator, this tool has been invaluable for planning ahead. The accuracy is impressive!"</p>
+                <div class="testimonial-author">
+                  <div class="author-info">
+                    <h4>Sarah Johnson</h4>
+                    <p>School Principal</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-content">
+                <div class="testimonial-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+                <p>"My kids love checking if they'll have a snow day tomorrow. It's become our evening ritual during winter!"</p>
+                <div class="testimonial-author">
+                  <div class="author-info">
+                    <h4>Michael Thompson</h4>
+                    <p>Parent of 3</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-slide">
+              <div class="testimonial-content">
+                <div class="testimonial-rating">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p>"This calculator has been right 9 out of 10 times this winter. I'm impressed with how accurate it is!"</p>
+                <div class="testimonial-author">
+                  <div class="author-info">
+                    <h4>Emily Rodriguez</h4>
+                    <p>High School Teacher</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-controls">
+            <button class="testimonial-prev"><i class="fas fa-chevron-left"></i></button>
+            <div class="testimonial-dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            <button class="testimonial-next"><i class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content">
+            <h2>Never Miss a Snow Day Again!</h2>
+            <p>Get notifications about potential school closures directly to your email.</p>
+            <form class="newsletter-form">
+              <div class="form-group">
+                <input type="email" placeholder="Enter your email address" required />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </div>
+              <small>We respect your privacy. Unsubscribe at any time.</small>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-snowflake"></i>
+              <span>Xufel Snow Day Calculator</span>
+            </div>
+            <p>The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="/">Home</a></li>
+              <li><a href="/how-it-works.html">How It Works</a></li>
+              <li><a href="/about.html">About Us</a></li>
+              <li><a href="/contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="/privacy.html">Privacy Policy</a></li>
+              <li><a href="/terms.html">Terms & Conditions</a></li>
+              <li><a href="/faq.html">FAQs</a></li>
+              <li><a href="/blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:support@xufel.com">support@xufel.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2025</span> Snower Day Calculator. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/a.js"></script>
+  </body>
+</html>

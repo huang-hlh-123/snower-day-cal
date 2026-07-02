@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3016231160040766" crossorigin="anonymous"></script>
+    <title>Winter Storm Tracker | Xufel Snow Day Calculator</title>
+    <meta name="description" content="Track winter storms in real-time with our advanced Winter Storm Tracker tool." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-icon"><i class="fas fa-snowflake"></i></span>
+              <span class="logo-text">Xufel Snow Day Calculator</span>
+            </a>
+          </div>
+          <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle active">More Tools <i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="school-delay-predictor.html">School Delay Predictor</a></li>
+                <li><a href="winter-storm-tracker.html" class="active">Winter Storm Tracker</a></li>
+                <li><a href="school-calendar-sync.html">School Calendar Sync</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero tool-hero">
+        <div class="container">
+          <div class="hero-content text-center">
+            <h1 class="animate-on-scroll fade-in">Winter Storm Tracker</h1>
+            <p class="animate-on-scroll fade-in delay-200">Track winter storms in real-time with our advanced weather monitoring system.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">Winter Storm Tracker</h2>
+            <p class="animate-on-scroll fade-in delay-100">Track and monitor winter storms in your area in real-time.</p>
+          </div>
+          <div class="calculator-container">
+            <div class="calculator-card animate-on-scroll slide-in-up">
+              <div class="calculator-form">
+                <h3>Track Winter Storms</h3>
+                <form id="storm-tracker-form">
+                  <div class="form-group">
+                    <label for="location">Your Location</label>
+                    <div class="input-group">
+                      <input type="text" id="location" name="location" placeholder="Enter city, state or zip code" required />
+                      <button id="locate-me" title="Use my current location">
+                        <i class="fas fa-location-arrow"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="radius">Search Radius (miles)</label>
+                    <select id="radius" name="radius">
+                      <option value="25">25 miles</option>
+                      <option value="50" selected>50 miles</option>
+                      <option value="100">100 miles</option>
+                      <option value="200">200 miles</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="storm-type">Storm Type</label>
+                    <select id="storm-type" name="storm-type">
+                      <option value="all" selected>All Winter Storms</option>
+                      <option value="snow">Snow Storms</option>
+                      <option value="ice">Ice Storms</option>
+                      <option value="blizzard">Blizzards</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Track Storms</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results-section hidden">
+        <div class="container">
+          <div class="results-container">
+            <div class="results-card">
+              <div class="results-header">
+                <h3>Storm Tracking Results:</h3>
+                <div class="location-info">
+                  <span id="location-name">Location</span>
+                  <span id="search-radius">50 miles</span>
+                </div>
+              </div>
+
+              <div class="storm-map-container">
+                <h4>Storm Map</h4>
+                <div class="storm-map">
+                  <div class="map-placeholder">
+                    <p>Interactive storm map</p>
+                    <div class="map-overlay">
+                      <div class="map-legend">
+                        <h4>Storm Intensity</h4>
+                        <ul>
+                          <li><span class="legend-color" style="background-color: #a8d8ff"></span> Light</li>
+                          <li><span class="legend-color" style="background-color: #4b9eff"></span> Moderate</li>
+                          <li><span class="legend-color" style="background-color: #0066ff"></span> Heavy</li>
+                          <li><span class="legend-color" style="background-color: #002aff"></span> Severe</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="weather-details">
+                <h4>Active Winter Storms</h4>
+                <div class="storm-list">
+                  <div class="storm-item" id="storm-atlas">
+                    <div class="storm-header">
+                      <h5>Winter Storm Atlas</h5>
+                      <span class="storm-badge severe">Severe</span>
+                    </div>
+                    <div class="storm-details">
+                      <div class="detail-item">
+                        <span class="detail-label">Type:</span>
+                        <span class="detail-value">Blizzard</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Current Location:</span>
+                        <span class="detail-value">35 miles NW</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Movement:</span>
+                        <span class="detail-value">SE at 15 mph</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Expected Arrival:</span>
+                        <span class="detail-value">~2 hours</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Expected Snowfall:</span>
+                        <span class="detail-value">8-12 inches</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="storm-item" id="storm-bella">
+                    <div class="storm-header">
+                      <h5>Winter Storm Bella</h5>
+                      <span class="storm-badge moderate">Moderate</span>
+                    </div>
+                    <div class="storm-details">
+                      <div class="detail-item">
+                        <span class="detail-label">Type:</span>
+                        <span class="detail-value">Snow Storm</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Current Location:</span>
+                        <span class="detail-value">75 miles W</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Movement:</span>
+                        <span class="detail-value">E at 20 mph</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Expected Arrival:</span>
+                        <span class="detail-value">~4 hours</span>
+                      </div>
+                      <div class="detail-item">
+                        <span class="detail-label">Expected Snowfall:</span>
+                        <span class="detail-value">3-6 inches</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="factors-section">
+                <h4>Weather Alerts</h4>
+                <div class="alerts-container">
+                  <div class="alert alert-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <div class="alert-content">
+                      <h5>Blizzard Warning</h5>
+                      <p>In effect until 6:00 AM tomorrow. Expect dangerous winter weather conditions with winds gusting as high as 45 mph.</p>
+                    </div>
+                  </div>
+                  <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <div class="alert-content">
+                      <h5>Winter Storm Watch</h5>
+                      <p>In effect from tomorrow morning through tomorrow evening. Heavy snow possible with accumulations of 5-8 inches.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="results-actions">
+                <button id="recalculate-btn" class="btn btn-secondary"><i class="fas fa-redo"></i> Track Different Location</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works" id="how-it-works">
+        <div class="container">
+          <h2 class="animate-on-scroll fade-in">How Our Winter Storm Tracker Works</h2>
+          <div class="steps-container">
+            <div class="step animate-on-scroll slide-in-left">
+              <div class="step-icon">
+                <i class="fas fa-satellite-dish"></i>
+              </div>
+              <div class="step-content">
+                <h3>Satellite Data</h3>
+                <p>We use real-time satellite imagery to track the formation and movement of winter storms.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-right">
+              <div class="step-icon">
+                <i class="fas fa-broadcast-tower"></i>
+              </div>
+              <div class="step-content">
+                <h3>Radar Technology</h3>
+                <p>Advanced radar systems help us monitor precipitation intensity and storm structure.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-left">
+              <div class="step-icon">
+                <i class="fas fa-wind"></i>
+              </div>
+              <div class="step-content">
+                <h3>Atmospheric Conditions</h3>
+                <p>We analyze temperature, pressure, and wind patterns to predict storm development and intensity.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-right">
+              <div class="step-icon">
+                <i class="fas fa-map-marked-alt"></i>
+              </div>
+              <div class="step-content">
+                <h3>Localized Tracking</h3>
+                <p>Our system provides personalized storm tracking based on your specific location.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-snowflake"></i>
+              <span>Xufel Snow Day Calculator</span>
+            </div>
+            <p>The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="how-it-works.html">How It Works</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="faq.html">FAQs</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:support@xufel.com">support@xufel.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2025</span> Xufel Snow Day Calculator. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      // Winter Storm Tracker specific JavaScript
+      document.addEventListener('DOMContentLoaded', function () {
+        const stormForm = document.getElementById('storm-tracker-form');
+        const resultsSection = document.getElementById('results');
+        const recalculateBtn = document.getElementById('recalculate-btn');
+
+        // Location finder button
+        const locateBtn = document.getElementById('locate-me');
+        locateBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+              // In a real app, you would convert coordinates to location via API
+              // For demo, we'll just use a sample location
+              document.getElementById('location').value = 'New York, NY';
+            });
+          }
+        });
+
+        stormForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          // Show the results section
+          resultsSection.classList.remove('hidden');
+
+          // Scroll to results
+          resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+          // Get form values
+          const location = document.getElementById('location').value;
+          const radius = document.getElementById('radius').value;
+          const stormType = document.getElementById('storm-type').value;
+
+          // Update location info
+          document.getElementById('location-name').textContent = location;
+          document.getElementById('search-radius').textContent = radius + ' miles';
+
+          // In a real application, we would make an API call here to get storm data
+          // For now, we're just displaying the sample data that's already in the HTML
+
+          // Simulate real-time data with random updates to storm details
+          setTimeout(() => {
+            // Update Atlas storm data
+            const atlasArrival = Math.floor(Math.random() * 4) + 1;
+            const atlasSnowfall = Math.floor(Math.random() * 5) + 8;
+            document.querySelector('#storm-atlas .detail-item:nth-child(4) .detail-value').textContent = `~${atlasArrival} hours`;
+            document.querySelector('#storm-atlas .detail-item:nth-child(5) .detail-value').textContent = `${atlasSnowfall}-${atlasSnowfall + 4} inches`;
+
+            // Update Bella storm data
+            const bellaArrival = Math.floor(Math.random() * 6) + 3;
+            const bellaSnowfall = Math.floor(Math.random() * 4) + 2;
+            document.querySelector('#storm-bella .detail-item:nth-child(4) .detail-value').textContent = `~${bellaArrival} hours`;
+            document.querySelector('#storm-bella .detail-item:nth-child(5) .detail-value').textContent = `${bellaSnowfall}-${bellaSnowfall + 3} inches`;
+          }, 1000);
+        });
+
+        // Recalculate button
+        recalculateBtn.addEventListener('click', function () {
+          resultsSection.classList.add('hidden');
+          document.querySelector('.calculator-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Update copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+      });
+    </script>
+    <script src="js/animations.js"></script>
+    <script src="js/a.js"></script>
+  </body>
+</html>

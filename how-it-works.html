@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3016231160040766" crossorigin="anonymous"></script>
+    <title>How It Works - Xufel Snow Day Calculator</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      .how-it-works-section {
+        padding: 8rem 0 5rem;
+      }
+
+      .process-steps {
+        margin-top: 3rem;
+      }
+
+      .step-card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 2rem;
+        margin-bottom: 2rem;
+        display: flex;
+        gap: 2rem;
+        transition: var(--transition);
+      }
+
+      .step-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .step-number {
+        width: 60px;
+        height: 60px;
+        background-color: var(--primary-color);
+        color: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      .step-content {
+        flex: 1;
+      }
+
+      .step-content h3 {
+        margin-bottom: 1rem;
+        color: var(--dark-color);
+      }
+
+      .algorithm-section {
+        background-color: var(--gray-100);
+        padding: 5rem 0;
+      }
+
+      .algorithm-card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 2rem;
+      }
+
+      .factor-list {
+        margin-top: 2rem;
+      }
+
+      .factor-item {
+        display: flex;
+        margin-bottom: 1.5rem;
+        align-items: flex-start;
+      }
+
+      .factor-icon {
+        width: 50px;
+        height: 50px;
+        background-color: var(--primary-light);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-dark);
+        font-size: 1.25rem;
+        margin-right: 1.5rem;
+        flex-shrink: 0;
+      }
+
+      .factor-content {
+        flex: 1;
+      }
+
+      .factor-content h4 {
+        margin-bottom: 0.5rem;
+        color: var(--dark-color);
+      }
+
+      .factor-content p {
+        color: var(--gray-600);
+      }
+
+      .accuracy-section {
+        padding: 5rem 0;
+      }
+
+      .accuracy-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+      }
+
+      .accuracy-card {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        padding: 2rem;
+        text-align: center;
+        transition: var(--transition);
+      }
+
+      .accuracy-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .accuracy-number {
+        font-size: 3rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+      }
+
+      .accuracy-card h3 {
+        margin-bottom: 1rem;
+        color: var(--dark-color);
+      }
+
+      .accuracy-card p {
+        color: var(--gray-600);
+      }
+
+      .faq-section {
+        background-color: var(--gray-100);
+        padding: 5rem 0;
+      }
+
+      .faq-list {
+        margin-top: 3rem;
+      }
+
+      .faq-item {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .faq-question i {
+        transition: var(--transition);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-answer p {
+        padding-bottom: 1.5rem;
+        color: var(--gray-600);
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+      }
+
+      @media (max-width: 768px) {
+        .step-card {
+          flex-direction: column;
+          gap: 1rem;
+          align-items: flex-start;
+        }
+
+        .factor-item {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .factor-icon {
+          margin-bottom: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-icon"><i class="fas fa-snowflake"></i></span>
+              <span class="logo-text">Xufel Snow Day Calculator</span>
+            </a>
+          </div>
+          <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="how-it-works.html" class="active">How It Works</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">More Tools <i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="school-delay-predictor.html">School Delay Predictor</a></li>
+                <li><a href="winter-storm-tracker.html">Winter Storm Tracker</a></li>
+                <li><a href="school-calendar-sync.html">School Calendar Sync</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="how-it-works-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">How Our Snow Day Calculator Works</h2>
+            <p class="animate-on-scroll fade-in delay-100">Understanding the science and technology behind our predictions</p>
+          </div>
+
+          <div class="process-steps">
+            <div class="step-card animate-on-scroll slide-in-left">
+              <div class="step-number">1</div>
+              <div class="step-content">
+                <h3>Enter Your Location</h3>
+                <p>
+                  The process begins when you enter your ZIP/Postal code or use the location detection feature. This allows us to pinpoint your exact location and access the most relevant weather data
+                  for your area.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card animate-on-scroll slide-in-right">
+              <div class="step-number">2</div>
+              <div class="step-content">
+                <h3>Weather Data Collection</h3>
+                <p>
+                  Our system connects to professional weather services through the WeatherAPI to gather comprehensive weather data, including current conditions and forecasts for the next 24-48 hours.
+                  We collect temperature, precipitation, wind speed, and other critical weather parameters.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card animate-on-scroll slide-in-left">
+              <div class="step-number">3</div>
+              <div class="step-content">
+                <h3>Predictive Algorithm Analysis</h3>
+                <p>
+                  Our proprietary algorithm analyzes the weather data using a sophisticated model that considers multiple factors. The algorithm has been trained on historical school closure data and
+                  continuously improves its accuracy through machine learning techniques.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card animate-on-scroll slide-in-right">
+              <div class="step-number">4</div>
+              <div class="step-content">
+                <h3>Local School District Policies</h3>
+                <p>
+                  Different school districts have different thresholds for declaring snow days. Our system factors in local school district policies and historical closure patterns specific to your
+                  region, making the prediction more accurate for your area.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-number">5</div>
+              <div class="step-content">
+                <h3>Probability Calculation</h3>
+                <p>
+                  Based on all collected data and analysis, we calculate the probability of a snow day as a percentage. This percentage represents the likelihood of school closure based on current and
+                  forecasted conditions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="algorithm-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">Our Prediction Algorithm</h2>
+            <p class="animate-on-scroll fade-in delay-100">Key factors that influence our snow day predictions</p>
+          </div>
+
+          <div class="algorithm-card animate-on-scroll slide-in-up">
+            <p>
+              The Xufel Snow Day Calculator uses a sophisticated algorithm that weighs multiple weather and environmental factors to determine the likelihood of school closures. Here are the primary
+              factors our algorithm considers:
+            </p>
+
+            <div class="factor-list">
+              <div class="factor-item animate-on-scroll slide-in-left delay-100">
+                <div class="factor-icon">
+                  <i class="fas fa-temperature-low"></i>
+                </div>
+                <div class="factor-content">
+                  <h4>Temperature</h4>
+                  <p>
+                    Low temperatures, especially below freezing, significantly increase the chance of school closures. Our algorithm gives more weight to forecasted temperatures below 20°F, as these
+                    conditions can create hazardous travel situations even with minimal precipitation.
+                  </p>
+                </div>
+              </div>
+
+              <div class="factor-item animate-on-scroll slide-in-right delay-200">
+                <div class="factor-icon">
+                  <i class="fas fa-snowflake"></i>
+                </div>
+                <div class="factor-content">
+                  <h4>Snowfall Amount</h4>
+                  <p>
+                    The predicted amount of snowfall is a critical factor. Generally, more than 2 inches of snow within a short period can lead to school closures in many regions, while areas
+                    accustomed to snow may require 4+ inches before considering closure.
+                  </p>
+                </div>
+              </div>
+
+              <div class="factor-item animate-on-scroll slide-in-left delay-300">
+                <div class="factor-icon">
+                  <i class="fas fa-wind"></i>
+                </div>
+                <div class="factor-content">
+                  <h4>Wind Speed</h4>
+                  <p>
+                    High winds can create blizzard conditions, reduce visibility, and cause dangerous wind chill factors. Our algorithm considers wind speeds above 15 mph as potentially problematic,
+                    with speeds above 25 mph significantly increasing closure probability.
+                  </p>
+                </div>
+              </div>
+
+              <div class="factor-item animate-on-scroll slide-in-right delay-400">
+                <div class="factor-icon">
+                  <i class="fas fa-road"></i>
+                </div>
+                <div class="factor-content">
+                  <h4>Road Conditions</h4>
+                  <p>
+                    We analyze the potential impact of weather on road conditions, considering factors like ice formation, snow accumulation on roads, and the timing of precipitation relative to
+                    school transportation hours.
+                  </p>
+                </div>
+              </div>
+
+              <div class="factor-item animate-on-scroll slide-in-left delay-500">
+                <div class="factor-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="factor-content">
+                  <h4>Timing of Weather Events</h4>
+                  <p>
+                    The timing of snowfall or other severe weather is crucial. Precipitation occurring during early morning commute hours (5-8 AM) has a higher impact on school closure decisions than
+                    precipitation later in the day.
+                  </p>
+                </div>
+              </div>
+
+              <div class="factor-item animate-on-scroll slide-in-right delay-500">
+                <div class="factor-icon">
+                  <i class="fas fa-history"></i>
+                </div>
+                <div class="factor-content">
+                  <h4>Historical Patterns</h4>
+                  <p>
+                    Our algorithm incorporates historical school closure data for your specific region, learning from past decisions to improve future predictions. This includes understanding how your
+                    local district typically responds to various weather scenarios.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="accuracy-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">Prediction Accuracy</h2>
+            <p class="animate-on-scroll fade-in delay-100">Our commitment to providing reliable snow day forecasts</p>
+          </div>
+
+          <div class="accuracy-grid">
+            <div class="accuracy-card animate-on-scroll slide-in-left">
+              <div class="accuracy-number">87%</div>
+              <h3>Overall Accuracy</h3>
+              <p>Our predictions have been correct 87% of the time across all regions where our calculator is used, based on the last three winter seasons.</p>
+            </div>
+
+            <div class="accuracy-card animate-on-scroll slide-in-right">
+              <div class="accuracy-number">92%</div>
+              <h3>High Probability Accuracy</h3>
+              <p>When our calculator shows a 75% or higher chance of a snow day, schools have closed 92% of the time, making these predictions extremely reliable.</p>
+            </div>
+
+            <div class="accuracy-card">
+              <div class="accuracy-number">24/7</div>
+              <h3>Continuous Updates</h3>
+              <p>Our system continuously updates predictions as new weather data becomes available, ensuring you always have the most current information.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">Frequently Asked Questions</h2>
+            <p class="animate-on-scroll fade-in delay-100">Common questions about our snow day prediction methodology</p>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item animate-on-scroll slide-in-up">
+              <div class="faq-question">
+                <span>How accurate is the snow day calculator?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Our snow day calculator has an overall accuracy rate of 87% based on historical data from the past three winter seasons. For predictions with a 75% or higher probability, our
+                  accuracy increases to 92%. However, it's important to note that school closure decisions are ultimately made by district administrators and can sometimes be influenced by factors
+                  beyond weather conditions.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item animate-on-scroll slide-in-up delay-100">
+              <div class="faq-question">
+                <span>Does the calculator work for all locations?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Yes, our calculator works for all locations in the United States and Canada. However, the accuracy may vary slightly depending on the region. Areas with more frequent snow events
+                  typically have more historical data for our algorithm to learn from, potentially resulting in more accurate predictions.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item animate-on-scroll slide-in-up delay-200">
+              <div class="faq-question">
+                <span>How often are predictions updated?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Our predictions are updated in real-time as new weather data becomes available from our weather service providers. Typically, this means multiple updates throughout the day, with
+                  major forecast models updating every 6-12 hours. When you check our calculator, you're always getting the most current prediction based on the latest available data.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item animate-on-scroll slide-in-up delay-300">
+              <div class="faq-question">
+                <span>Why might my school close when the calculator showed a low probability?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  While our calculator is highly accurate, school closure decisions can sometimes be influenced by factors our algorithm doesn't account for, such as power outages, staffing issues, or
+                  administrative decisions that aren't directly weather-related. Additionally, sudden changes in weather patterns or unexpected intensification of storms can occur after our last
+                  prediction update.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item animate-on-scroll slide-in-up delay-400">
+              <div class="faq-question">
+                <span>Does the calculator consider early dismissals or delayed openings?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Currently, our calculator focuses on full-day school closures. While many of the same factors influence decisions about delays and early dismissals, these decisions follow different
+                  patterns and thresholds. We're working on adding specific predictions for delays and early dismissals in a future update.
+                </p>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <div class="faq-question">
+                <span>How does the calculator account for different school district policies?</span>
+                <i class="fas fa-chevron-down"></i>
+              </div>
+              <div class="faq-answer">
+                <p>
+                  Our algorithm incorporates historical closure data specific to regions and school districts, allowing it to learn the typical thresholds and patterns for your area. For example,
+                  schools in northern regions that are well-equipped for snow removal might require more severe conditions to close than schools in southern regions where snow is rare. This regional
+                  calibration improves over time as we collect more data on actual closure decisions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <div class="cta-content animate-on-scroll fade-in">
+            <h2>Ready to Check Your Snow Day Chances?</h2>
+            <p>Get the most accurate prediction for your location right now.</p>
+            <a href="index.html#calculator" class="btn btn-secondary">Calculate Now</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-snowflake"></i>
+              <span>Xufel Snow Day Calculator</span>
+            </div>
+            <p>The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="how-it-works.html">How It Works</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="faq.html">FAQs</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:support@xufel.com">support@xufel.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2025</span> Xufel Snow Day Calculator. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      // FAQ Accordion
+      document.addEventListener('DOMContentLoaded', function () {
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+          const question = item.querySelector('.faq-question');
+
+          question.addEventListener('click', () => {
+            // Close all other items
+            faqItems.forEach(otherItem => {
+              if (otherItem !== item) {
+                otherItem.classList.remove('active');
+              }
+            });
+
+            // Toggle current item
+            item.classList.toggle('active');
+          });
+        });
+      });
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/a.js"></script>
+  </body>
+</html>

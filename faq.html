@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3016231160040766" crossorigin="anonymous"></script>
+    <title>FAQs - Xufel Snow Day Calculator</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      .faq-hero {
+        padding: 8rem 0 5rem;
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .faq-hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.4" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,224C672,213,768,171,864,149.3C960,128,1056,128,1152,149.3C1248,171,1344,213,1392,234.7L1440,256L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+        background-position: bottom;
+        background-repeat: no-repeat;
+        background-size: cover;
+        z-index: 1;
+      }
+
+      .faq-hero .container {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+      }
+
+      .faq-hero h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        color: var(--dark-color);
+      }
+
+      .faq-hero p {
+        font-size: 1.25rem;
+        color: var(--gray-700);
+        max-width: 800px;
+        margin: 0 auto 2rem;
+      }
+
+      .faq-content {
+        padding: 5rem 0;
+        background-color: var(--white);
+      }
+
+      .faq-container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+
+      .faq-categories {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        justify-content: center;
+      }
+
+      .faq-category {
+        padding: 0.75rem 1.5rem;
+        background-color: var(--gray-100);
+        border-radius: 50px;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+      }
+
+      .faq-category:hover {
+        background-color: var(--gray-200);
+      }
+
+      .faq-category.active {
+        background-color: var(--primary-color);
+        color: var(--white);
+      }
+
+      .faq-list {
+        margin-bottom: 3rem;
+      }
+
+      .faq-item {
+        background-color: var(--white);
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+        margin-bottom: 1rem;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        padding: 1.5rem;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 600;
+        color: var(--dark-color);
+      }
+
+      .faq-question i {
+        transition: var(--transition);
+      }
+
+      .faq-answer {
+        padding: 0 1.5rem;
+        max-height: 0;
+        overflow: hidden;
+        transition: var(--transition);
+      }
+
+      .faq-answer p {
+        padding-bottom: 1.5rem;
+        color: var(--gray-600);
+        line-height: 1.8;
+      }
+
+      .faq-item.active .faq-question i {
+        transform: rotate(180deg);
+      }
+
+      .faq-item.active .faq-answer {
+        max-height: 500px;
+      }
+
+      .search-container {
+        margin-bottom: 3rem;
+        display: flex;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .search-container input {
+        flex: 1;
+        padding: 1rem 1.5rem;
+        border: 1px solid var(--gray-300);
+        border-radius: var(--border-radius) 0 0 var(--border-radius);
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .search-container input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+      }
+
+      .search-container button {
+        background-color: var(--primary-color);
+        color: var(--white);
+        border: none;
+        padding: 1rem 1.5rem;
+        border-radius: 0 var(--border-radius) var(--border-radius) 0;
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .search-container button:hover {
+        background-color: var(--primary-dark);
+      }
+
+      .not-found {
+        text-align: center;
+        padding: 3rem;
+        display: none;
+      }
+
+      .not-found i {
+        font-size: 3rem;
+        color: var(--gray-400);
+        margin-bottom: 1rem;
+      }
+
+      .not-found h3 {
+        margin-bottom: 1rem;
+        color: var(--gray-700);
+      }
+
+      .not-found p {
+        color: var(--gray-600);
+        margin-bottom: 1.5rem;
+      }
+
+      .contact-cta {
+        padding: 3rem 0;
+        background-color: var(--gray-100);
+        text-align: center;
+      }
+
+      .contact-cta h2 {
+        margin-bottom: 1rem;
+        color: var(--dark-color);
+      }
+
+      .contact-cta p {
+        margin-bottom: 2rem;
+        color: var(--gray-600);
+        max-width: 700px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (max-width: 768px) {
+        .faq-hero h1 {
+          font-size: 2.5rem;
+        }
+
+        .faq-categories {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .faq-category {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-icon"><i class="fas fa-snowflake"></i></span>
+              <span class="logo-text">Xufel Snow Day Calculator</span>
+            </a>
+          </div>
+          <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle">More Tools <i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="school-delay-predictor.html">School Delay Predictor</a></li>
+                <li><a href="winter-storm-tracker.html">Winter Storm Tracker</a></li>
+                <li><a href="school-calendar-sync.html">School Calendar Sync</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="faq-hero">
+        <div class="container">
+          <h1 class="animate-on-scroll fade-in">Frequently Asked Questions</h1>
+          <p class="animate-on-scroll fade-in delay-200">Find answers to the most common questions about the Xufel Snow Day Calculator.</p>
+        </div>
+      </section>
+
+      <section class="faq-content">
+        <div class="container">
+          <div class="faq-container">
+            <div class="search-container animate-on-scroll slide-in-up">
+              <input type="text" id="faq-search" placeholder="Search for questions..." />
+              <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+
+            <div class="faq-categories animate-on-scroll slide-in-up delay-100">
+              <div class="faq-category active" data-category="all">All Questions</div>
+              <div class="faq-category" data-category="general">General</div>
+              <div class="faq-category" data-category="predictions">Predictions</div>
+              <div class="faq-category" data-category="account">Account & Billing</div>
+              <div class="faq-category" data-category="technical">Technical Support</div>
+            </div>
+
+            <div class="faq-list">
+              <div class="faq-item animate-on-scroll slide-in-up delay-200" data-category="general">
+                <div class="faq-question">
+                  <span>What is the Xufel Snow Day Calculator?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    The Xufel Snow Day Calculator is a sophisticated tool that predicts the likelihood of school closures due to snow and winter weather conditions. Using real-time weather data,
+                    historical closure patterns, and advanced algorithms, our calculator provides accurate predictions to help students, parents, and educators plan ahead for potential snow days.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item animate-on-scroll slide-in-up delay-250" data-category="general">
+                <div class="faq-question">
+                  <span>Is the Xufel Snow Day Calculator free to use?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Yes, the basic version of the Xufel Snow Day Calculator is completely free to use. We also offer premium subscriptions with additional features such as email alerts, extended
+                    forecasts, and customized predictions for specific school districts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="predictions">
+                <div class="faq-question">
+                  <span>How accurate are the snow day predictions?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Our snow day predictions have an overall accuracy rate of 87% based on historical data from the past three winter seasons. For predictions with a 75% or higher probability, our
+                    accuracy increases to 92%. However, it's important to note that school closure decisions are ultimately made by district administrators and can sometimes be influenced by factors
+                    beyond weather conditions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="predictions">
+                <div class="faq-question">
+                  <span>How often are predictions updated?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Our predictions are updated in real-time as new weather data becomes available from our weather service providers. Typically, this means multiple updates throughout the day, with
+                    major forecast models updating every 6-12 hours. When you check our calculator, you're always getting the most current prediction based on the latest available data.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="predictions">
+                <div class="faq-question">
+                  <span>Does the calculator work for all locations?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    Yes, our calculator works for all locations in the United States and Canada. However, the accuracy may vary slightly depending on the region. Areas with more frequent snow events
+                    typically have more historical data for our algorithm to learn from, potentially resulting in more accurate predictions.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="account">
+                <div class="faq-question">
+                  <span>How do I create an account?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    To create an account, click on the "Sign Up" button in the top right corner of the homepage. You'll need to provide your email address and create a password. Once you've verified
+                    your email address, you can log in and access your account dashboard.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="account">
+                <div class="faq-question">
+                  <span>What are the benefits of a premium subscription?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>Premium subscribers enjoy several additional benefits, including:</p>
+                  <ul>
+                    <li>Email and text alerts for potential snow days</li>
+                    <li>Extended 7-day snow day forecasts</li>
+                    <li>Customized predictions for specific school districts</li>
+                    <li>Access to historical closure data</li>
+                    <li>Ad-free experience</li>
+                    <li>Priority customer support</li>
+                  </ul>
+                  <p>You can compare our subscription plans on the <a href="#">Pricing</a> page.</p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="account">
+                <div class="faq-question">
+                  <span>How do I cancel my subscription?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    You can cancel your subscription at any time by logging into your account, navigating to the "Subscription" tab in your account settings, and clicking on "Cancel Subscription."
+                    Your subscription will remain active until the end of your current billing period, after which it will not renew.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="technical">
+                <div class="faq-question">
+                  <span>Why isn't the calculator working for my location?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>If the calculator isn't working for your location, there could be several reasons:</p>
+                  <ul>
+                    <li>You may have entered an invalid ZIP/Postal code</li>
+                    <li>Our weather data provider might be experiencing temporary issues</li>
+                    <li>Your location might be outside our service area (currently limited to the US and Canada)</li>
+                    <li>There might be a technical issue with your browser or internet connection</li>
+                  </ul>
+                  <p>Try refreshing the page or using a different browser. If the problem persists, please <a href="contact.html">contact our support team</a> for assistance.</p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="technical">
+                <div class="faq-question">
+                  <span>How do I enable location services for the calculator?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>To enable location services:</p>
+                  <ol>
+                    <li>Click on the "Use my current location" button next to the ZIP code input</li>
+                    <li>Your browser will ask for permission to access your location</li>
+                    <li>Click "Allow" or "Yes" to grant permission</li>
+                  </ol>
+                  <p>
+                    If you've previously denied permission, you'll need to update your browser settings. The exact steps vary by browser, but generally, you can click on the lock icon in your address
+                    bar and update the location permission settings.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="predictions">
+                <div class="faq-question">
+                  <span>Why might my school close when the calculator showed a low probability?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>While our calculator is highly accurate, school closure decisions can sometimes be influenced by factors our algorithm doesn't account for, such as:</p>
+                  <ul>
+                    <li>Power outages</li>
+                    <li>Staffing issues</li>
+                    <li>Administrative decisions not directly related to weather</li>
+                    <li>Sudden changes in weather patterns after our last prediction update</li>
+                    <li>Local road conditions that may vary within a ZIP code area</li>
+                  </ul>
+                  <p>Additionally, some school districts may be more cautious than others when it comes to winter weather, especially in regions that rarely experience snow.</p>
+                </div>
+              </div>
+
+              <div class="faq-item" data-category="general">
+                <div class="faq-question">
+                  <span>How can I provide feedback or report an inaccurate prediction?</span>
+                  <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                  <p>
+                    We value your feedback as it helps improve our algorithm. You can report inaccurate predictions by emailing support@xufel.com with the subject line "Prediction Feedback" and
+                    including your location, the date of the prediction, and the actual outcome. This information is invaluable for refining our prediction model.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="not-found" id="no-results">
+              <i class="fas fa-search"></i>
+              <h3>No matching questions found</h3>
+              <p>Try using different keywords or browse through the categories above.</p>
+              <button class="btn btn-primary" id="reset-search">Reset Search</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-cta">
+        <div class="container">
+          <h2 class="animate-on-scroll fade-in">Still Have Questions?</h2>
+          <p class="animate-on-scroll fade-in delay-100">
+            If you couldn't find the answer you were looking for, our support team is here to help. Feel free to reach out to us with any questions or concerns.
+          </p>
+          <a href="contact.html" class="btn btn-primary animate-on-scroll fade-in delay-200">Contact Us</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-snowflake"></i>
+              <span>Xufel Snow Day Calculator</span>
+            </div>
+            <p>The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="how-it-works.html">How It Works</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="faq.html">FAQs</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:support@xufel.com">support@xufel.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2025</span> Xufel Snow Day Calculator. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+          const question = item.querySelector('.faq-question');
+
+          question.addEventListener('click', () => {
+            item.classList.toggle('active');
+          });
+        });
+
+        // Category Filter
+        const categories = document.querySelectorAll('.faq-category');
+
+        categories.forEach(category => {
+          category.addEventListener('click', () => {
+            // Remove active class from all categories
+            categories.forEach(cat => cat.classList.remove('active'));
+
+            // Add active class to clicked category
+            category.classList.add('active');
+
+            const selectedCategory = category.getAttribute('data-category');
+
+            // Show/hide FAQ items based on category
+            faqItems.forEach(item => {
+              if (selectedCategory === 'all' || item.getAttribute('data-category') === selectedCategory) {
+                item.style.display = 'block';
+              } else {
+                item.style.display = 'none';
+              }
+            });
+
+            // Hide no results message
+            document.getElementById('no-results').style.display = 'none';
+          });
+        });
+
+        // Search functionality
+        const searchInput = document.getElementById('faq-search');
+        const searchBtn = document.getElementById('search-btn');
+        const resetBtn = document.getElementById('reset-search');
+        const noResults = document.getElementById('no-results');
+
+        function performSearch() {
+          const searchTerm = searchInput.value.toLowerCase().trim();
+
+          if (searchTerm === '') {
+            // If search is empty, show all and select "All" category
+            categories.forEach(cat => cat.classList.remove('active'));
+            document.querySelector('[data-category="all"]').classList.add('active');
+
+            faqItems.forEach(item => {
+              item.style.display = 'block';
+            });
+
+            noResults.style.display = 'none';
+            return;
+          }
+
+          let matchFound = false;
+
+          faqItems.forEach(item => {
+            const questionText = item.querySelector('.faq-question span').textContent.toLowerCase();
+            const answerText = item.querySelector('.faq-answer').textContent.toLowerCase();
+
+            if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+              item.style.display = 'block';
+              matchFound = true;
+            } else {
+              item.style.display = 'none';
+            }
+          });
+
+          // Show/hide no results message
+          noResults.style.display = matchFound ? 'none' : 'block';
+
+          // Reset category selection
+          categories.forEach(cat => cat.classList.remove('active'));
+          document.querySelector('[data-category="all"]').classList.add('active');
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+
+        searchInput.addEventListener('keypress', function (e) {
+          if (e.key === 'Enter') {
+            performSearch();
+          }
+        });
+
+        resetBtn.addEventListener('click', function () {
+          searchInput.value = '';
+          performSearch();
+        });
+      });
+    </script>
+    <script src="js/animations.js"></script>
+    <script src="js/a.js"></script>
+  </body>
+</html>

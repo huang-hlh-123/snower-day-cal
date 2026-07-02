@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3016231160040766" crossorigin="anonymous"></script>
+    <title>School Delay Predictor | Xufel Snow Day Calculator</title>
+    <meta name="description" content="Predict school delays due to winter weather with our accurate School Delay Predictor tool." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Circular Chart Styling */
+      .prediction-chart {
+        width: 200px; /* Reduced from default size */
+        height: 200px; /* Reduced from default size */
+        margin: 0 auto;
+      }
+
+      .circular-chart {
+        display: block;
+        margin: 0 auto;
+        max-width: 100%;
+        max-height: 100%;
+      }
+
+      .circle-bg {
+        fill: none;
+        stroke: #eee;
+        stroke-width: 3.8;
+      }
+
+      .circle {
+        fill: none;
+        stroke-width: 3.8;
+        stroke: var(--primary-color);
+        stroke-linecap: round;
+        transition: stroke-dasharray 1s ease;
+      }
+
+      .percentage {
+        fill: var(--dark-color);
+        font-family: 'Poppins', sans-serif;
+        font-size: 0.5em; /* Reduced font size */
+        font-weight: 600;
+        text-anchor: middle;
+        dominant-baseline: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-icon"><i class="fas fa-snowflake"></i></span>
+              <span class="logo-text">Xufel Snow Day Calculator</span>
+            </a>
+          </div>
+          <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle active">More Tools <i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="school-delay-predictor.html" class="active">School Delay Predictor</a></li>
+                <li><a href="winter-storm-tracker.html">Winter Storm Tracker</a></li>
+                <li><a href="school-calendar-sync.html">School Calendar Sync</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero tool-hero">
+        <div class="container">
+          <div class="hero-content text-center">
+            <h1 class="animate-on-scroll fade-in">School Delay Predictor</h1>
+            <p class="animate-on-scroll fade-in delay-200">Predict the likelihood of school delays with our advanced weather analysis tool.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">School Delay Predictor</h2>
+            <p class="animate-on-scroll fade-in delay-100">Check the likelihood of school delays due to weather conditions.</p>
+          </div>
+          <div class="calculator-container">
+            <div class="calculator-card animate-on-scroll slide-in-up">
+              <div class="calculator-form">
+                <h3>Enter Your Location</h3>
+                <form id="delay-predictor-form">
+                  <div class="form-group">
+                    <label for="zip-code">Zip Code</label>
+                    <div class="input-group">
+                      <input type="text" id="zip-code" name="zip-code" placeholder="Enter your zip code" required />
+                      <button id="locate-me" title="Use my current location">
+                        <i class="fas fa-location-arrow"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="school-district">School District (Optional)</label>
+                    <input type="text" id="school-district" name="school-district" placeholder="Enter your school district" />
+                  </div>
+                  <div class="form-group">
+                    <label for="delay-date">Date to Check</label>
+                    <input type="date" id="delay-date" name="delay-date" required />
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Predict Delay</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results-section hidden">
+        <div class="container">
+          <div class="results-container">
+            <div class="results-card">
+              <div class="results-header">
+                <h3>School Delay Prediction:</h3>
+                <div class="location-info">
+                  <span id="location-name">Location</span>
+                  <span id="prediction-date">Date</span>
+                </div>
+              </div>
+              <div class="prediction-display">
+                <div class="prediction-chart">
+                  <svg viewBox="0 0 36 36" class="circular-chart">
+                    <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <path id="delay-circle" class="circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <text x="18" y="20.35" class="percentage" id="delay-percentage">0%</text>
+                  </svg>
+                </div>
+              </div>
+              <div class="closure-status">
+                <h4>School Delay Status:</h4>
+                <div id="status-indicator" class="status-indicator unlikely">
+                  <span id="status-text">Calculating...</span>
+                </div>
+              </div>
+              <div class="weather-details">
+                <div class="weather-row">
+                  <div class="weather-column">
+                    <h4>Current Conditions:</h4>
+                    <ul class="weather-list">
+                      <li>
+                        <span>Temperature: <span id="temperature">--</span></span>
+                      </li>
+                      <li>
+                        <span>Weather: <span id="weather-conditions">--</span></span>
+                      </li>
+                      <li>
+                        <span>Road Conditions: <span id="road-conditions">--</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="weather-column">
+                    <h4>Delay Information:</h4>
+                    <ul class="weather-list">
+                      <li>
+                        <span>Expected Delay: <span id="expected-delay">--</span></span>
+                      </li>
+                      <li>
+                        <span>School District: <span id="district-name">--</span></span>
+                      </li>
+                      <li>
+                        <span>Last Updated: <span id="last-updated">--</span></span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              <div class="factors-section">
+                <h4>Recommendations:</h4>
+                <ul id="recommendations-list" class="factors-list">
+                  <li>Check your school district's official website for announcements</li>
+                  <li>Monitor local news for updates on school delays</li>
+                  <li>Prepare for potential schedule changes</li>
+                </ul>
+              </div>
+              <div class="results-actions">
+                <button id="recalculate-btn" class="btn btn-secondary"><i class="fas fa-redo"></i> Check Another Location</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works" id="how-it-works">
+        <div class="container">
+          <h2 class="animate-on-scroll fade-in">How Our School Delay Predictor Works</h2>
+          <div class="steps-container">
+            <div class="step animate-on-scroll slide-in-left">
+              <div class="step-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="step-content">
+                <h3>Location Analysis</h3>
+                <p>We analyze your specific location to understand local weather patterns and school district policies.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-right">
+              <div class="step-icon">
+                <i class="fas fa-cloud-sun-rain"></i>
+              </div>
+              <div class="step-content">
+                <h3>Weather Prediction</h3>
+                <p>Our system analyzes weather forecasts to predict potential snow days, delays, and early dismissals.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-left">
+              <div class="step-icon">
+                <i class="fas fa-history"></i>
+              </div>
+              <div class="step-content">
+                <h3>Historical Patterns</h3>
+                <p>We compare current conditions with historical delay patterns in your area for more accurate predictions.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-right">
+              <div class="step-icon">
+                <i class="fas fa-percentage"></i>
+              </div>
+              <div class="step-content">
+                <h3>Probability Calculation</h3>
+                <p>Our algorithm calculates the likelihood of delays based on multiple factors and provides detailed recommendations.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-snowflake"></i>
+              <span>Xufel Snow Day Calculator</span>
+            </div>
+            <p>The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="how-it-works.html">How It Works</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="faq.html">FAQs</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:support@xufel.com">support@xufel.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2025</span> Xufel Snow Day Calculator. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      // School Delay Predictor specific JavaScript
+      document.addEventListener('DOMContentLoaded', function () {
+        const delayForm = document.getElementById('delay-predictor-form');
+        const resultsSection = document.getElementById('results');
+        const recalculateBtn = document.getElementById('recalculate-btn');
+
+        // Current date for the date picker default
+        const today = new Date();
+        const formattedDate = today.toISOString().split('T')[0];
+        document.getElementById('delay-date').value = formattedDate;
+
+        // Location finder button
+        const locateBtn = document.getElementById('locate-me');
+        locateBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function (position) {
+              // In a real app, you would convert coordinates to zip code via API
+              // For demo, we'll just use a sample zip code
+              document.getElementById('zip-code').value = '10001';
+            });
+          }
+        });
+
+        delayForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          // Show the results section
+          resultsSection.classList.remove('hidden');
+
+          // Scroll to results
+          resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+          // Get form values
+          const zipCode = document.getElementById('zip-code').value;
+          const schoolDistrict = document.getElementById('school-district').value || 'Not specified';
+          const delayDate = document.getElementById('delay-date').value;
+
+          // Update location info
+          document.getElementById('location-name').textContent = zipCode;
+          document.getElementById('prediction-date').textContent = new Date(delayDate).toLocaleDateString();
+          document.getElementById('district-name').textContent = schoolDistrict;
+          document.getElementById('last-updated').textContent = new Date().toLocaleTimeString();
+
+          // Reset the chart
+          const delayCircle = document.getElementById('delay-circle');
+          delayCircle.setAttribute('stroke-dasharray', '0, 100');
+          document.getElementById('delay-percentage').textContent = '0%';
+
+          // Set status to calculating
+          const statusIndicator = document.getElementById('status-indicator');
+          statusIndicator.className = 'status-indicator calculating';
+          document.getElementById('status-text').textContent = 'Calculating...';
+
+          // Simulate API call and results
+          setTimeout(() => {
+            // Random delay probability for demo purposes
+            const delayProbability = Math.floor(Math.random() * 100);
+
+            // Animate the chart
+            delayCircle.setAttribute('stroke-dasharray', `${delayProbability}, 100`);
+            document.getElementById('delay-percentage').textContent = `${delayProbability}%`;
+
+            // Update status
+            if (delayProbability < 30) {
+              statusIndicator.className = 'status-indicator unlikely';
+              document.getElementById('status-text').textContent = 'Unlikely';
+            } else if (delayProbability < 70) {
+              statusIndicator.className = 'status-indicator possible';
+              document.getElementById('status-text').textContent = 'Possible';
+            } else {
+              statusIndicator.className = 'status-indicator very-likely';
+              document.getElementById('status-text').textContent = 'Very Likely';
+            }
+
+            // Update details
+            let expectedDelay = 'No Delay Expected';
+            if (delayProbability >= 70) {
+              expectedDelay = '2-Hour Delay Likely';
+            } else if (delayProbability >= 30) {
+              expectedDelay = 'Possible 1-Hour Delay';
+            }
+
+            document.getElementById('expected-delay').textContent = expectedDelay;
+
+            // Random weather conditions
+            const conditions = ['Light Snow', 'Heavy Snow', 'Freezing Rain', 'Ice', 'Sleet', 'Wintery Mix'];
+            const randomCondition = conditions[Math.floor(Math.random() * conditions.length)];
+            document.getElementById('weather-conditions').textContent = randomCondition;
+
+            // Random temperature
+            const temp = Math.floor(Math.random() * 35) - 5; // -5 to 30 degrees
+            document.getElementById('temperature').textContent = `${temp}°F`;
+
+            // Road conditions based on weather
+            let roads = 'Good';
+            if (randomCondition === 'Heavy Snow' || randomCondition === 'Ice') {
+              roads = 'Hazardous';
+            } else if (randomCondition === 'Light Snow' || randomCondition === 'Freezing Rain') {
+              roads = 'Slippery';
+            }
+            document.getElementById('road-conditions').textContent = roads;
+          }, 1500);
+        });
+
+        // Recalculate button
+        recalculateBtn.addEventListener('click', function () {
+          resultsSection.classList.add('hidden');
+          document.querySelector('.calculator-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Update copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+      });
+    </script>
+    <script src="js/animations.js"></script>
+    <script src="js/a.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500" height="400" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="500" height="400" fill="#f0f8ff" opacity="0.3"/>
+  
+  <!-- Snow-covered school building -->
+  <rect x="100" y="150" width="300" height="200" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  <rect x="220" y="300" width="60" height="50" fill="#8b4513" stroke="#333" stroke-width="2"/>
+  <rect x="240" y="325" width="20" height="25" fill="#333"/>
+  <rect x="130" y="200" width="40" height="40" fill="#87ceeb" stroke="#333" stroke-width="2"/>
+  <rect x="230" y="200" width="40" height="40" fill="#87ceeb" stroke="#333" stroke-width="2"/>
+  <rect x="330" y="200" width="40" height="40" fill="#87ceeb" stroke="#333" stroke-width="2"/>
+  
+  <!-- Roof with snow -->
+  <polygon points="100,150 250,80 400,150" fill="#a52a2a" stroke="#333" stroke-width="2"/>
+  <path d="M100,150 Q250,120 400,150" fill="#ffffff" stroke="#ffffff" stroke-width="10"/>
+  
+  <!-- Snow on the ground -->
+  <rect x="50" y="350" width="400" height="50" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <ellipse cx="120" cy="350" rx="50" ry="15" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <ellipse cx="250" cy="350" rx="70" ry="20" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <ellipse cx="380" cy="350" rx="60" ry="15" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  
+  <!-- Snowflakes -->
+  <g fill="#ffffff" stroke="#87ceeb" stroke-width="1">
+    <path d="M50,50 L70,50 M60,40 L60,60 M53,43 L67,57 M53,57 L67,43" />
+    <path d="M150,30 L170,30 M160,20 L160,40 M153,23 L167,37 M153,37 L167,23" />
+    <path d="M250,60 L270,60 M260,50 L260,70 M253,53 L267,67 M253,67 L267,53" />
+    <path d="M350,40 L370,40 M360,30 L360,50 M353,33 L367,47 M353,47 L367,33" />
+    <path d="M450,70 L470,70 M460,60 L460,80 M453,63 L467,77 M453,77 L467,63" />
+    <path d="M100,100 L120,100 M110,90 L110,110 M103,93 L117,107 M103,107 L117,93" />
+    <path d="M200,80 L220,80 M210,70 L210,90 M203,73 L217,87 M203,87 L217,73" />
+    <path d="M300,110 L320,110 M310,100 L310,120 M303,103 L317,117 M303,117 L317,103" />
+    <path d="M400,90 L420,90 M410,80 L410,100 M403,83 L417,97 M403,97 L417,83" />
+  </g>
+  
+  <!-- Closed sign -->
+  <g transform="translate(175, 100)">
+    <rect x="0" y="0" width="150" height="50" rx="8" ry="8" fill="#ff4500" stroke="#333" stroke-width="3"/>
+    <text x="75" y="30" font-family="Arial" font-size="16" font-weight="bold" text-anchor="middle" fill="#ffffff" dominant-baseline="middle">SCHOOL CLOSED</text>
+  </g>
+  
+  <!-- Snowman -->
+  <circle cx="80" cy="320" r="25" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <circle cx="80" cy="280" r="20" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <circle cx="80" cy="250" r="15" fill="#ffffff" stroke="#e0e0e0" stroke-width="1"/>
+  <circle cx="75" cy="245" r="2" fill="#333"/>
+  <circle cx="85" cy="245" r="2" fill="#333"/>
+  <path d="M80,250 C77,255 83,255 80,252" fill="#333"/>
+  <path d="M70,280 L50,270" stroke="#333" stroke-width="2"/>
+  <path d="M90,280 L110,270" stroke="#333" stroke-width="2"/>
+  
+  <!-- Kids sledding -->
+  <g transform="translate(400, 300) rotate(-15)">
+    <rect x="0" y="0" width="60" height="10" rx="3" ry="3" fill="#ff6347" stroke="#333" stroke-width="1"/>
+    <circle cx="10" cy="0" r="8" fill="#87ceeb" stroke="#333" stroke-width="1"/>
+    <rect x="5" y="-10" width="10" height="5" fill="#87ceeb" stroke="#333" stroke-width="1"/>
+  </g>
+</svg>

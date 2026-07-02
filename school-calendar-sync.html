@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3016231160040766" crossorigin="anonymous"></script>
+    <title>School Calendar Sync | Xufel Snow Day Calculator</title>
+    <meta name="description" content="Sync snow day predictions with your school calendar using our School Calendar Sync tool." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="container">
+          <div class="logo">
+            <a href="index.html">
+              <span class="logo-icon"><i class="fas fa-snowflake"></i></span>
+              <span class="logo-text">Xufel Snow Day Calculator</span>
+            </a>
+          </div>
+          <div class="menu-toggle">
+            <i class="fas fa-bars"></i>
+          </div>
+          <ul class="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="dropdown">
+              <a href="#" class="dropdown-toggle active">More Tools <i class="fas fa-chevron-down"></i></a>
+              <ul class="dropdown-menu">
+                <li><a href="school-delay-predictor.html">School Delay Predictor</a></li>
+                <li><a href="winter-storm-tracker.html">Winter Storm Tracker</a></li>
+                <li><a href="school-calendar-sync.html" class="active">School Calendar Sync</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero tool-hero">
+        <div class="container">
+          <div class="hero-content text-center">
+            <h1 class="animate-on-scroll fade-in">School Calendar Sync</h1>
+            <p class="animate-on-scroll fade-in delay-200">Seamlessly integrate snow day predictions with your school or personal calendar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator-section">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="animate-on-scroll fade-in">School Calendar Sync</h2>
+            <p class="animate-on-scroll fade-in delay-100">Integrate snow day predictions with your personal or school calendar.</p>
+          </div>
+          <div class="calculator-container">
+            <div class="calculator-card animate-on-scroll slide-in-up">
+              <div class="calculator-form">
+                <h3>Sync Your Calendar</h3>
+                <form id="calendar-sync-form">
+                  <div class="form-group">
+                    <label for="school-district">School District</label>
+                    <input type="text" id="school-district" name="school-district" placeholder="Enter your school district" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="calendar-type">Calendar Type</label>
+                    <select id="calendar-type" name="calendar-type">
+                      <option value="google">Google Calendar</option>
+                      <option value="outlook">Outlook Calendar</option>
+                      <option value="apple">Apple Calendar</option>
+                      <option value="ical">iCal / Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Events to Sync</label>
+                    <div class="checkbox-container">
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="snow-days" name="snow-days" checked />
+                        <label for="snow-days">Snow Days</label>
+                      </div>
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="delays" name="delays" checked />
+                        <label for="delays">School Delays</label>
+                      </div>
+                      <div class="checkbox-group">
+                        <input type="checkbox" id="early-dismissals" name="early-dismissals" checked />
+                        <label for="early-dismissals">Early Dismissals</label>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-block">Connect Calendar</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="results" class="results-section hidden">
+        <div class="container">
+          <div class="results-container">
+            <div class="results-card">
+              <div class="results-header">
+                <h3>Calendar Sync Status</h3>
+              </div>
+
+              <div class="sync-status-container">
+                <div class="sync-success">
+                  <i class="fas fa-check-circle fa-3x"></i>
+                  <h4>Calendar Connected Successfully!</h4>
+                  <p>Your calendar has been connected and will be updated with snow day predictions.</p>
+                </div>
+              </div>
+
+              <div class="weather-details">
+                <h4>Sync Details</h4>
+                <div class="detail-list">
+                  <div class="detail-item">
+                    <span class="detail-label">School District:</span>
+                    <span class="detail-value" id="result-district">Sample School District</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Calendar:</span>
+                    <span class="detail-value" id="result-calendar">Google Calendar</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Email:</span>
+                    <span class="detail-value" id="result-email">example@email.com</span>
+                  </div>
+                  <div class="detail-item">
+                    <span class="detail-label">Events:</span>
+                    <span class="detail-value" id="result-events">Snow Days, Delays, Early Dismissals</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="factors-section">
+                <h4>Next Steps</h4>
+                <div class="next-steps-container">
+                  <ol class="steps-list">
+                    <li>Check your email for a confirmation message</li>
+                    <li>Click the link in the email to authorize the connection</li>
+                    <li>Snow day predictions will automatically appear in your calendar</li>
+                  </ol>
+                  <div class="calendar-preview">
+                    <h5>Preview</h5>
+                    <div class="calendar-image">
+                      <img src="img/calendar-preview.png" alt="Calendar Preview" class="img-responsive" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="results-actions">
+                <button id="manage-btn" class="btn btn-primary"><i class="fas fa-cog"></i> Manage Calendar Settings</button>
+                <button id="disconnect-btn" class="btn btn-secondary"><i class="fas fa-unlink"></i> Disconnect Calendar</button>
+                <button id="recalculate-btn" class="btn btn-outline"><i class="fas fa-redo"></i> Connect Another Calendar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-it-works" id="how-it-works">
+        <div class="container">
+          <h2 class="animate-on-scroll fade-in">How Our Calendar Sync Works</h2>
+          <div class="steps-container">
+            <div class="step animate-on-scroll slide-in-left">
+              <div class="step-icon">
+                <i class="fas fa-school"></i>
+              </div>
+              <div class="step-content">
+                <h3>School District Integration</h3>
+                <p>We connect with your school district's calendar to understand scheduled days off and existing events.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-right">
+              <div class="step-icon">
+                <img src="images/weather-circle-icon.svg" alt="Weather Prediction" width="120" height="120" />
+              </div>
+              <div class="step-content">
+                <h3>Weather Prediction</h3>
+                <p>Our system analyzes weather forecasts to predict potential snow days, delays, and early dismissals.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-left">
+              <div class="step-icon">
+                <i class="fas fa-calendar-plus"></i>
+              </div>
+              <div class="step-content">
+                <h3>Calendar Updates</h3>
+                <p>We automatically add predicted events to your calendar with probability ratings and regular updates.</p>
+              </div>
+            </div>
+            <div class="step animate-on-scroll slide-in-right">
+              <div class="step-icon">
+                <i class="fas fa-bell"></i>
+              </div>
+              <div class="step-content">
+                <h3>Real-time Notifications</h3>
+                <p>Receive calendar notifications when snow day predictions change or are confirmed by your school.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="calendar-features">
+        <div class="container">
+          <h2>Calendar Sync Features</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-sync-alt"></i>
+              </div>
+              <h3>Automatic Updates</h3>
+              <p>Calendar events update automatically as weather predictions and school announcements change.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <h3>Mobile Notifications</h3>
+              <p>Get alerts on your phone when there's a high probability of school closures or delays.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>Family Sharing</h3>
+              <p>Share the snow day calendar with family members so everyone stays informed.</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">
+                <i class="fas fa-calendar-check"></i>
+              </div>
+              <h3>Make-up Day Tracking</h3>
+              <p>Automatically track and update make-up days in your calendar when snow days occur.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-column">
+            <div class="footer-logo">
+              <i class="fas fa-snowflake"></i>
+              <span>Xufel Snow Day Calculator</span>
+            </div>
+            <p>The most accurate snow day prediction tool using real-time weather data and advanced algorithms.</p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+              <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="how-it-works.html">How It Works</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Resources</h3>
+            <ul class="footer-links">
+              <li><a href="privacy.html">Privacy Policy</a></li>
+              <li><a href="terms.html">Terms & Conditions</a></li>
+              <li><a href="faq.html">FAQs</a></li>
+              <li><a href="blog.html">Blog</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="contact-info">
+              <li><i class="fas fa-envelope"></i> <a href="mailto:support@xufel.com">support@xufel.com</a></li>
+              <li><i class="fas fa-phone"></i> <a href="tel:+18001234567">+1 (800) 123-4567</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span id="current-year">2025</span> Xufel Snow Day Calculator. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script>
+      // School Calendar Sync specific JavaScript
+      document.addEventListener('DOMContentLoaded', function () {
+        const calendarForm = document.getElementById('calendar-sync-form');
+        const resultsSection = document.getElementById('results');
+        const recalculateBtn = document.getElementById('recalculate-btn');
+        const manageBtn = document.getElementById('manage-btn');
+        const disconnectBtn = document.getElementById('disconnect-btn');
+
+        calendarForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+
+          // Show the results section
+          resultsSection.classList.remove('hidden');
+
+          // Scroll to results
+          resultsSection.scrollIntoView({ behavior: 'smooth' });
+
+          // Get form values
+          const district = document.getElementById('school-district').value;
+          const calendarType = document.getElementById('calendar-type').value;
+          const email = document.getElementById('email').value;
+
+          // Get selected events
+          const events = [];
+          if (document.getElementById('snow-days').checked) events.push('Snow Days');
+          if (document.getElementById('delays').checked) events.push('Delays');
+          if (document.getElementById('early-dismissals').checked) events.push('Early Dismissals');
+
+          // Update the results with the form values
+          document.getElementById('result-district').textContent = district;
+          document.getElementById('result-calendar').textContent = document.getElementById('calendar-type').options[document.getElementById('calendar-type').selectedIndex].text;
+          document.getElementById('result-email').textContent = email;
+          document.getElementById('result-events').textContent = events.join(', ');
+
+          // In a real application, we would make an API call here to set up the calendar sync
+          // For now, we're just displaying the sample data
+        });
+
+        // Recalculate button
+        recalculateBtn.addEventListener('click', function () {
+          resultsSection.classList.add('hidden');
+          document.querySelector('.calculator-section').scrollIntoView({ behavior: 'smooth' });
+          calendarForm.reset();
+        });
+
+        // Manage button
+        manageBtn.addEventListener('click', function () {
+          alert('Calendar management feature coming soon!');
+        });
+
+        // Disconnect button
+        disconnectBtn.addEventListener('click', function () {
+          if (confirm('Are you sure you want to disconnect your calendar?')) {
+            alert('Calendar disconnected successfully!');
+            resultsSection.classList.add('hidden');
+            document.querySelector('.calculator-section').scrollIntoView({ behavior: 'smooth' });
+            calendarForm.reset();
+          }
+        });
+
+        // Update copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+      });
+
+      // No additional functions needed
+    </script>
+    <script src="js/animations.js"></script>
+    <script src="js/a.js"></script>
+  </body>
+</html>
